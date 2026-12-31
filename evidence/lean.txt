@@ -1,0 +1,144 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+plausible b7eb3304aeae834b12dda98993a37f6a41f6f0bb
+LeanSearchClient 5f4d51b81cbd3f6b32b156bfad9056621a040404
+importGraph 16f02aa7642864af59f1ff0e384a015994db9118
+proofwidgets 4be2e3d5087eeb272cf5a8853b8f9dd025ef5957
+aesop 3448c0bcc5ce01b2d1546e483ec3620e32df3d0e
+Qq 92c15be17b7caf78c2ad767ec40f89052d908d81
+batteries 4488d40d070b9700d4d5a6aa342f0d40c31b2a2d
+Cli 6130a47896ce867c6a4a55373441e59e565bad0f
+fixed question hashes match, 46 local modules
+empty build directory; lean -j1 -DautoImplicit=false -DwarningAsError=true
+compile PeriodClaim cd95ae40442810100f50cb54beb5eab1015809657fca19c5b6db2b5eb424e805
+compile Hexagon d9bb3e627eb1fbd823973c8cd0f8f592df0c27538ccdba35390cee10d8d58360
+compile Turning 526620edc395402d0462f6c3f5264ada09d6132805530fbaa1035a8f48033107
+compile Basic 8b8091f6364e46484aa3dbac48252c268ea48e9f89cda21af66fdbb211a9b2fb
+compile Challenge 48e23fb097da0dc31ca3da925d39d63ef558208866402d86dce6c8cb4726733e
+compile Flow 715aa7ec201012c6993c63fbc139f8e8d13aa0824c002f64fb53d6e1d56df49f
+compile GeometricRange bd911ff27ef5a7f1b37d645a1b864a300008772a08157fe19b7a57860ceb50a3
+compile Orbit 4c0327f1548d7890f7d1420763f6769f964f0b3bdebd35638713598433d91213
+compile GlobalOrbit 6c61f1d45a559cc3e447e46ed73ca7e80dc1103923c713cd1a91a9d9cd52338d
+compile Projection 70534bb22b1d591376cbdc69e0dc10e0d9f287ea0f19aacf30de1232b4bf6a93
+compile Boundary 76d4ba132cab3b1823b264864d9c3b5a29cc6f0f7c8319c6bb96cb26341444b8
+compile Corners af96a785f024ab0b6c988f2f7355d35fa506f169928c8789a496db00d14d6efa
+compile GeometryControls f9fb9a907aeebd895de8847a1d68f0783d36e7205ad47876e271a2db8a4b718b
+compile Flux e53cae553300255dcea5828f1bb79503f817cdf63f04d5baef317d28de5a47f2
+compile Rectangle 6a9cf0b46a19a7b93fdd5334759b6461f5a788f159cea7b9300f08adf0a095f5
+compile Slices 0fe6e940a4fdd4ee1fa545f20fa3b63250aa2af1f244ad6437f8eb795d240a6e
+compile TriangleLaw 2322a10f89091ec7db06d709ae9d160c0dc4b2ba84f6665a12f75dd8a07fffa0
+compile BetaMoments 6fd224c6ebd6e85246c0903e1478b5bc61671b8ced375a0e6a6f14faa50a6d17
+compile BlendLaw 9665397d3b99feb16d5b2acf8552d60e0f2daeadf689d5cd27ce91f4a961271a
+compile KernelTransform 1203aabcfde78bb88197df61920144f8869651766a52693b5b1e8b1263129b8e
+compile MomentUnique 850ca533f96ed0a6c4529e68ad720f750bfd74fe8344e940992ab86be3be5bb1
+compile Moments 54e6cf0c6003e19e9a914378d796360a499df984d6eb9f6ac8347469bee4c450
+compile TriangleIID 31e2805a8091a87bfbd91622ea1339d1fb1b7cd8e393dde24686013177528485
+compile RightRecovery 657980322d39503ad4fbebbf132bc1350bd1636dcd363fb3d8412099b66be82e
+compile Endpoint b55e7b2ace774159155c722b55d0fc600abf5e4e5615e3211c7388a3a37e4569
+compile PeriodSigns c985366ef9c9621a70dc2c6e39a1732b70dd3b058f8a8b4efe35f06cd9e1d2b8
+compile PeriodAngleSigns d7a77e4f3251b98c6b21c5f5653316b44bf7c10096834d02f3159103e7cd74b7
+compile PeriodBounds 570745f1aea02af60cea0f7d90937c088ebdcfc30fd994c77bc40d2b02b3020a
+compile BlendIBP 3f9fb87bb7f8e6f1d5f4a5d70667f67bf06ea559bf5512282cba947187fe0db3
+compile PeriodComparison f159d77b0aa60294aa68fc0088012750259caae43973d7a66826ade597c45770
+compile TailMoment 87314998f2de81ed2cd3ee21f1864ffda33b3ba329aaaeb1fc0e36af39ccc8c7
+compile Identification 9e4d661b3af2998b8f7a0aa7e1ea190fc25aa148fb4d8d8544e68095a158dd35
+compile BlendConstants a84a24e3c33ade3c7d93de34ee606f7791073ee6574fa2f0661b2842ec129680
+compile PhaseKernel fcfbae23fb2a99f6e431573892ae10f1e2428192814405ab11f80fda3f34cfb3
+compile PhaseMeasure 21816793552d7fa8a3427a457666db3a8ba671e504a423197a1591df1d744dd6
+compile PhaseSum 66b3786a73cfa1d1c878154ce2c3bb7932ef2a54c27041e33ee05b6817f88018
+compile PeriodZero 873ef205599e89c7f5c744ee1a16b4cf2566ff7981f77490c5310555fef1e57c
+compile PhaseCombination 0700645ac664c5ccf8bf871277cd39a2b437fcee170f81bfe8697ab8775c5eaa
+compile KernelUnique 1ab1a92d0568d51595ebcfbaefcd5d25473914c979a4af266e5e75b672adffb2
+compile KernelCone 326e3779c9a0bc59beb752215bea1e934a122f35e69f506b5d0f7580d05d1310
+compile Classification dd8f58f61e178a02a29463cb26767b4988b4e9a120295fc29bb660da8e4081c6
+compile PhaseRanges a1ffe57a0d85c71a277d778cbcd7b505501b38ae1a49fd8c49621bd90b1090a1
+compile PhaseAudit b4cbd540a44d8ad9a9bf239fab07b98dab41a7f6fd77504a1331974e034fe76c
+compile Sharp 7d8ea2eaeedf2753db93f5fd9b277b1dc63089bcb389b586c6b316ae834df828
+compile PeriodReciprocal b91fca12ab33e0bed39ddf6ec48ad75fe4f5235801ffd8441e4fb68b780d9eda
+compile Verify f24c08aac9f6a7ae9fba5d1316ada0f0384669667447f25dea0e2eca6ae09586
+'FloatingHexagon.period_and_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.original_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.original_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.original_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.original_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.original_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.original_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.full_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.projected_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.two_triangle_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.triangle_iid_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.geometric_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.turn_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.sharp_turn_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.frequency_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.sum_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.on_ray_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.on_ray_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.kernel_measure_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.PhaseAudit.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.PhaseAudit.images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.positive_orders_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.strict_cm_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.cm_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.stieltjes_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.sixth_chord_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.one_sided_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.disk_satisfies_convex_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.modular_winding_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.weak_lower_bound_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.turn_is_only_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.dropping_total_turn_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.PhaseAudit.physical_not_stieltjes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.PhaseAudit.positive_orders_not_cm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloatingHexagon.PhaseAudit.excess_one_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+checked 35 named axiom reports
+type mismatches as expected: weak_period, weak_frequency, single_moment, square, narrow_interval, half_lap, modulo, turn_sign, conditional_turn, omit_winding
+leanchecker -v (local modules, from imports)
+replaying Challenge
+replaying Basic
+replaying Turning
+replaying Hexagon
+replaying PeriodClaim
+replaying Projection
+replaying GlobalOrbit
+replaying Orbit
+replaying GeometricRange
+replaying Flow
+replaying Rectangle
+replaying Flux
+replaying GeometryControls
+replaying Corners
+replaying Boundary
+replaying KernelTransform
+replaying BlendLaw
+replaying BetaMoments
+replaying TriangleLaw
+replaying Slices
+replaying Endpoint
+replaying RightRecovery
+replaying TriangleIID
+replaying Moments
+replaying MomentUnique
+replaying PeriodComparison
+replaying BlendIBP
+replaying PeriodBounds
+replaying PeriodAngleSigns
+replaying PeriodSigns
+replaying PhaseMeasure
+replaying PhaseKernel
+replaying BlendConstants
+replaying Identification
+replaying TailMoment
+replaying KernelCone
+replaying KernelUnique
+replaying PhaseCombination
+replaying PeriodZero
+replaying PhaseSum
+replaying PeriodReciprocal
+replaying Sharp
+replaying PhaseAudit
+replaying PhaseRanges
+replaying Classification
+replaying Verify
+PASS: compiled and replayed 46 modules

@@ -1,0 +1,49 @@
+import Verify
+
+/- Deliberately ill-typed substitutions. Each marked line must be rejected. -/
+open MeasureTheory Set Real
+namespace FloatingHexagon
+
+example (weak : AntitoneOn period (Ioo (1+√2) topEnergy)) : AKZQuestion :=
+  weak -- reject weak_period
+
+example (weak : ConcaveOn ℝ (Ioo 0 topEnergy) (fun h => 2*π / period h)) :
+    StrictConcaveOn ℝ (Ioo 0 topEnergy) (fun h => 2*π / period h) :=
+  weak -- reject weak_frequency
+
+example (n : ℕ) (only : (∫ h in Ioo 0 topEnergy, (h/topEnergy)^(2*n)*period h) =
+    2 * π ^ 2 * ((Nat.factorial (3*n) : ℝ) / (27^n * (Nat.factorial n : ℝ)^3))) :
+    MomentClaim :=
+  only -- reject single_moment
+
+example (sq : ∀ h ∈ Ioo 0 topEnergy,
+    period h = mix mixLaw topEnergy criticalPeriod (h*h/topEnergy)) :
+    ∀ h ∈ Ioo 0 topEnergy, period h = mix mixLaw topEnergy criticalPeriod h :=
+  sq -- reject square
+
+example (small : ∀ h ∈ Ioo (1+√2) topEnergy,
+    period h = mix mixLaw topEnergy criticalPeriod h) :
+    ∀ h ∈ Ioo 0 topEnergy, period h = mix mixLaw topEnergy criticalPeriod h :=
+  small -- reject narrow_interval
+
+example (h : ℝ) (x y : ℝ → ℝ)
+    (half : IsLeast {p : ℝ | 0 < p ∧ Function.Periodic (fun t => (x t,y t)) p} (period h / 2)) :
+    IsLeast {p : ℝ | 0 < p ∧ Function.Periodic (fun t => (x t,y t)) p} (period h) :=
+  half -- reject half_lap
+
+example (h : ℝ) (j : ℕ) (modular : ∃ k : ℤ, j * edgeTurn h = π + k * (2 * π)) :
+    j * edgeTurn h = π :=
+  modular -- reject modulo
+
+example (h : ℝ) (wrong : 2 * edgeTurn h = period h + ∫ s in h..topEnergy, period s / s) :
+    2 * edgeTurn h = period h - ∫ s in h..topEnergy, period s / s :=
+  wrong -- reject turn_sign
+
+example (conditional : Representation → TurnClaim) : TurnClaim :=
+  conditional -- reject conditional_turn
+
+example (P : ℝ) (X Y L R : ℝ → ℝ) (weak : ConvexChordWithoutTurn P X Y L R) :
+    ConvexSixthChord P X Y L R :=
+  weak -- reject omit_winding
+
+end FloatingHexagon

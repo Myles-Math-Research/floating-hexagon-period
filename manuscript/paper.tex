@@ -1,0 +1,894 @@
+% Independent preprint. The pinned jmlr2e.sty is used without edits.
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{jmlr2e}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\hypersetup{pdftitle={Period and edge turn of the floating hexagon},pdfauthor={},
+  pdfsubject={Random inscribed triangles and the AKZ flow}}
+\ShortHeadings{Period and Edge Turn of the Floating Hexagon}{}
+\firstpageno{1}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\cell}{\mathcal{D}}
+\newcommand{\slt}{\mathcal{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Fhyp}{{}_2F_1}
+\newcommand{\cdotpair}{\langle P_1,P_3\rangle}
+\begin{document}
+\title{Period and Edge Turn of the Floating Hexagon}
+\author{}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+How long does a moving equilateral hexagon take to recover its labelled
+shape, and how far does one side turn in that time? For the flow of
+Asipchuk, Kosmakov and Zatitskii, the period $T$ divided by $2\pi^2$
+is the density of twice the area of a random inscribed triangle.
+Weighting by the negative scalar product of two preselected vertices
+gives a signed density equal to the turn $\Delta$ divided by $2\pi^2$. Positive kernels for
+$T$ and $T+\Delta$ in the original energy imply strict decrease of
+$T$ throughout the regular positive cell. At every positive order the
+derivatives of $T$ and $\Delta$ have opposite signs, and the
+absolute value of the former is larger. The best comparison constant
+is one. We classify the combinations $T+\lambda\Delta$ that are
+completely monotone or admit a Stieltjes extension. A constraint on
+the real turn gives a short closing argument for the known one-sixth
+rigidity theorem. We include a Lean verification.
+\end{abstract}
+\begin{keywords}
+Hamiltonian period, Zindler carousel, random triangle, Stieltjes transform
+\end{keywords}
+
+\section{Two measurements of one circuit}
+
+A chord slides along a convex curve with its endpoints one sixth of a
+perimeter apart. If the chord keeps its length, six successive chords
+form a moving equilateral hexagon. A return of its labelled angles can
+still leave the whole figure rotated. The time of return and the rotation
+therefore play different roles in deciding whether the motion closes.
+
+\citet{akz} proved that the disk is rigid in the associated planar floating
+body problem. Section~4 of their April 2026 preprint asks about
+monotonicity of the period. We answer this question in their arclength
+time, with side length 2. The answer also controls the accumulated rotation.
+We refer to version~1 for the question and equation numbers. We have not
+verified the wording of the revised journal text.
+
+Write $x,y,z$ for the three successive interior angles in the reduced
+system, so $z=2\pi-x-y$. The positive cell is
+$\cell=\{x>0,\ y>0,\ x+y<2\pi\}$. The equations and their energy are
+\begin{equation}\label{eq:flow}
+ \dot x=\cos z-\cos y,\qquad \dot y=\cos x-\cos z,\qquad
+ H=\sin x+\sin y+\sin z .
+\end{equation}
+Thus $(\dot x,\dot y)=(-H_y,H_x)$. Set $M=3\sqrt3/2$ and $A=4\pi/3$.
+For $0<h<M$, let $T(h)$ be the least positive period of the ordered pair
+on $H=h$. Define the turn in radians by
+\begin{equation}\label{eq:turn}
+ \Delta(h)=\int_0^{T(h)}-\cos z(t)\dd t .
+\end{equation}
+This is the change in a continuous real angle. It is defined by the same
+observable even on levels that no convex hexagon can follow.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.94\linewidth]{gaps.pdf}
+\caption{Left, the three circular gaps of an inscribed triangle. The
+example has gaps $(\pi/2,\pi,\pi/2)$ and area 1. Right, the same point
+on $H=2$ in affine gap coordinates. The dashed triangle marks
+$x,y,z\geq\pi/2$. The level $H=5/2$ stays inside it. The centre has
+energy $M$.}
+\label{fig:gaps}
+\end{figure}
+
+\paragraph{Why a triangle?}
+Take independent uniform points $P_1,P_2,P_3$ on the unit circle.
+Let $Y$ be twice the triangle area and $\Gamma=-\cdotpair$.
+Read the gaps in order $P_1,P_2,P_3,P_1$.
+
+These gaps have constant density on $\cell$, and
+the area formula gives $Y=H$ (Figure~\ref{fig:gaps}).
+For every continuous test function $\varphi$ on $[0,M]$ we obtain
+\begin{equation}\label{eq:law}
+  2\pi^2\E[\varphi(Y)]=\int_0^M \varphi(h)T(h)\dd h,\qquad
+  2\pi^2\E[\Gamma\varphi(Y)]=\int_0^M \varphi(h)\Delta(h)\dd h .
+\end{equation}
+The first identity counts time spent along a level. The second
+inserts the angular velocity of one side. In particular, $\Delta/T$
+gives a continuous version of the conditional mean of $\Gamma$ at
+a prescribed doubled area. The pair $P_1,P_3$ is fixed before sorting.
+
+\subsection{Main results}
+
+Take two independent variables $Z,W$ with density
+$\rho(t)=c\,t^{-1/3}(1-t)^{-2/3}$ on $(0,1)$, where
+$c=\sqrt3/(2\pi)$. Thus both variables have law
+$\mathrm{Beta}(2/3,1/3)$. Put
+\[
+ u=h/M,\quad L=(1-Z)(1-W),\quad B=ZW+L,\quad R=1-(1-u)B .
+\]
+Throughout the paper $u$ labels the energy. The vector field in
+\eqref{eq:flow} is unchanged.
+
+\begin{theorem}[Period and real turn]\label{th:main}
+Each $0<h<M$ gives one orbit. The half-sum $(x+y)/2$ has the same least
+period as the pair $(x,y)$. The laws \eqref{eq:law} hold, and pointwise
+on this interval
+\begin{align}
+ T(h)&=A\,\E[1/R],\label{eq:T}\\
+ 2\Delta(h)&=T(h)-\int_h^M T(s)\,\frac{\mathrm{d}s}{s},\label{eq:D}\\
+ T(h)+\Delta(h)&=\pi+3A\,\E[L/(BR)].\label{eq:S}
+\end{align}
+The period decreases from $+\infty$ to $A$, the turn increases from
+$-\infty$ to $2\pi/3$, and their sum decreases from $4\pi$ to $2\pi$.
+All these endpoint values are limits.
+\end{theorem}
+
+\begin{theorem}[Strict signs and sharp comparison]\label{th:signs}
+For every integer $k\geq1$ and $0<h<M$,
+\begin{equation}\label{eq:strict}
+ 0<(-1)^{k-1}\Delta^{(k)}(h)<(-1)^k T^{(k)}(h),\qquad
+ (-1)^{k-1}(2\pi/T)^{(k)}(h)>0 .
+\end{equation}
+For each fixed $k$, the ratio $|\Delta^{(k)}|/|T^{(k)}|$ tends to 1 as
+$h\downarrow0$. In particular, the frequency is strictly increasing
+and strictly concave.
+\end{theorem}
+
+For clarity, a Stieltjes function here admits a representation
+\begin{equation}\label{eq:compact}
+ f(h)=\int_{[0,1]}\frac{\mathrm{d}\mu(b)}{1-b+(h/M)b},\qquad h>0,
+\end{equation}
+with a finite positive measure $\mu$. This is the usual class allowing
+a nonnegative constant and a term proportional to $1/h$.
+For $b>0$ the change $s=M(1-b)/b$ gives the measure
+$(M/b)\dd\mu(b)$ pushed to $s$, integrated against $(h+s)^{-1}$.
+Conversely divide the latter measure by $M+s$ and set $b=M/(M+s)$.
+The atom at $b=0$ is the constant. We call a smooth function completely
+monotone on an interval when $(-1)^k f^{(k)}\geq0$ there for every
+$k\geq0$.
+
+\begin{theorem}[Exact coefficient ranges]\label{th:cone}
+Let $\lambda$ be real and $f_\lambda=T+\lambda\Delta$ on $(0,M)$.
+The following ranges are exact.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Property & Values of $\lambda$\\
+\midrule
+$(-1)^k f_\lambda^{(k)}>0$ for every $k\geq1$ & $(-\infty,1]$\\
+Complete monotonicity, including order zero & $[-2,1]$\\
+Extension to a Stieltjes function on $(0,\infty)$ & $[0,1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All the signs in the second row are strict, even at the two parameter
+endpoints.
+\end{theorem}
+
+For example $T-\Delta$ is completely monotone on the regular cell.
+Its continuation through the two kernels tends to $-\pi$ at infinity,
+which precludes a Stieltjes extension. No periodic orbit above $M$ is
+needed to distinguish the last two rows.
+
+\begin{corollary}[Closure]\label{th:close}
+On $1+\sqrt2<h<M$ one has $\pi/2<\Delta(h)<2\pi/3$. A convex plane
+curve on which every chord spanning one sixth of the perimeter has
+length 2 must be a circle of radius 2.
+\end{corollary}
+
+We prove the identities first, derive the analytic consequences, and then
+show that a nonconstant shape would have to complete an integer number
+of periods in half a perimeter, with accumulated turn exactly $\pi$.
+This constraint dispenses with detailed period estimates.
+
+\section{One level, one circuit}
+
+Set $a=(x+y)/2$, $b=(x-y)/2$, so $0<a<\pi$ and $|b|<a$ in $\cell$.
+Direct calculation gives
+\begin{align*}
+ H &=2\sin a\,(\cos b-\cos a),& \dot a&=H_b/2=-\sin a\,\sin b,\\
+ F(a)&=2\sin a\,(1-\cos a),& J(a)&=2\sin a\,(1+\cos a),\\
+ Q_h(a)&=\sin^2 a-\tfrac14(h+\sin 2a)^2
+     =\tfrac14(F(a)-h)(J(a)+h),& \dot a^2&=Q_h(a).
+\end{align*}
+Here $F'=2(1-\cos a)(1+2\cos a)$. The maximum is $M$ at $2\pi/3$.
+For $0<h<M$, the equation $F(a)=h$ has two simple roots $a_-<a_+$.
+Exactly two branches connect them,
+\[
+ b=\pm\arccos\left(\cos a+\frac{h}{2\sin a}\right).
+\]
+They meet only at the endpoints. There $H_a=F'\ne0$ and elsewhere
+$H_b\ne0$. The vector field is globally Lipschitz and energy is
+conserved. The boundary of $\cell$ has energy zero, so a solution
+on this level stays in the cell for all time. It runs monotonically
+in $a$ on each branch and crosses both endpoints, since the
+square-root singularities in the time integrals are integrable and
+$\dot b=-H_a/2$ there. This proves single-orbit coverage and minimality
+of the time for the two traversals. Any period of $a$ preserves $\dot a$
+as well. These data determine $\cos b$ by the energy and $\sin b$ by
+the velocity, hence $b\in(-\pi,\pi)$ and the full pair.
+
+Write $q_h(a)=1/\sqrt{Q_h(a)}$ on $(a_-,a_+)$ and zero elsewhere in
+$(0,\pi)$. The two observables are
+\begin{equation}\label{eq:slice}
+ T(h)=2\int_0^\pi q_h(a)\dd a,\qquad
+ \Delta(h)=2\int_0^\pi(-\cos 2a)\,q_h(a)\dd a .
+\end{equation}
+The labelled sides give equal integrals since the differences of their
+angular velocities are the derivatives of periodic angles in
+\eqref{eq:flow}. The centre is stationary. We set $T(M)=A$ only when
+using a continuous extension.
+
+\subsection{The two area laws}
+
+Rotate $P_1$ to angle zero. Conditional on its position, the other two
+angles are independent and uniform on $(0,2\pi)$. If necessary, reflect
+both angles so that $P_2$ comes first. Reflection preserves $Y$ and
+$\Gamma$. The ordered angles have the form $x,x+y$ with density
+$1/(2\pi^2)$ in $\cell$. The determinant and scalar product formulas give
+\[
+ Y=\sin x+\sin y-\sin(x+y)=4\sin(x/2)\sin(y/2)\sin(z/2),\quad
+ \Gamma=-\cos(x+y).
+\]
+For fixed $a$, use $b\mapsto h=H$ separately on $(-a,0)$ and $(0,a)$.
+Its absolute derivative is $2\sqrt{Q_h(a)}$ and
+$\mathrm{d}x\,\mathrm{d}y=2\dd a\dd b$. Thus the two branches give exactly
+the factor of two in \eqref{eq:slice}. Tonelli's theorem applied first
+to the unweighted integral gives $\int_0^M T=2\pi^2$. All continuous
+tests and the additional bounded weight are now absolutely integrable.
+This proves \eqref{eq:law}. In particular, using $H/M$ as the Hamiltonian
+would multiply the period by $M$ and spoil the normalization.
+
+\subsection{An elementary certificate for the moments}\label{sec:mom}
+
+Here are the precise moments we need. For $n=0,1,\ldots$,
+\begin{align}
+ \frac{1}{2\pi^2}\int_0^M(h/M)^{2n}T(h)\dd h
+     &=\frac{(3n)!}{27^n(n!)^3},\label{eq:mom}\\
+ \int_0^M h^{2n}\Delta(h)\dd h
+     &=\frac{n}{2n+1}\int_0^M h^{2n}T(h)\dd h .\label{eq:weighted}
+\end{align}
+For example, $\E Y^2=3/2$, $\E[\Gamma Y^2]=1/2$ and $\E\Gamma=0$.
+These checks distinguish the two measures even though the same
+triangle generates both.
+
+Both moments have classical sources, discussed in Section~\ref{sec:prior}.
+We give a direct computation which keeps track of the particular edge and
+also works as a finite algebraic certificate. Extend $H$ by its displayed
+formula to the square $0<a,b<\pi$. Reflection in its centre sends $H$ to
+$-H$ and preserves $\cos 2a$. Since $H$ is even in $b$, integrals of
+even powers in $\cell$ are twice the corresponding square integrals,
+also with the weight $-\cos 2a$.
+
+Put $C=2\cos a\cos b+\cos 2a$ and $D f=(f_a,3f_b)$.
+For the ordinary divergence and gradient in $(a,b)$ we have
+\begin{align*}
+ \operatorname{div} DH&=-4H,&\operatorname{div} DC&=-4C,\\
+ \nabla H\cdot DH&=(C-3)^2-3H^2,&
+ \nabla C\cdot DC&=9+6C-3C^2+H^2,\\
+ \nabla H\cdot DC&=-H(4C+6),& H_a&=C-3\cos 2a .
+\end{align*}
+These follow by differentiation, using $\sin^2 v=1-\cos^2 v$ for
+$v=a,b$. For any integer $k\geq0$, take the fields
+\begin{align*}
+ U_k&=(4k+7)H^{k+1}DH+
+ H^k\big((k+1)C-3(5k+6)/2\big)DC,\\
+ V_k&=H^k DC+4H^{k+1}(1,0).
+\end{align*}
+On the vertical sides $H=C_a=0$ and on the horizontal sides
+$H_b=C_b=0$. Both fluxes vanish. Substituting the identities above
+into the product rule gives
+\begin{align*}
+ \operatorname{div} U_k
+   &=9(3k+2)(3k+4)H^k-12(k+2)^2H^{k+2},\\
+ \operatorname{div} V_k
+   &=12(k+1)H^k(-\cos 2a)-6kH^k .
+\end{align*}
+At $k=0$ the derivative of $H^0$ is zero. Integrating the first line
+with $k=2n$ and using $M^2=27/4$ yields the ratio
+$(n+1/3)(n+2/3)/(n+1)^2$ of successive normalized moments. The zeroth
+moment is one. This proves \eqref{eq:mom}, and the second line proves
+\eqref{eq:weighted}.
+
+\section{A positive kernel in the original energy}
+
+\subsection{From squared area to linear energy}
+
+Let $X$ and $V$ be independent with densities $\rho(1-x)$ and $\rho(v)$.
+The beta recurrence shows that $\E[(XV)^n]$ has the successive ratio
+just computed. Since polynomials are dense in $C[0,1]$,
+$(Y/M)^2$ has law $XV$. The square root in the next step matters for
+derivatives in $h$.
+
+The density $p$ of $\sqrt{XV}$, obtained by $v=u^2/x$, is
+\[
+ p(u)=2c^2u^{1/3}\int_{u^2}^1
+       x^{-2/3}(1-x)^{-1/3}(x-u^2)^{-2/3}\dd x,\qquad 0<u<1 .
+\]
+Set $a_0=1-(1-u)t$, $a_1=1-(1-u)(1-t)$ and $x=ua_0/a_1$.
+As $t$ runs from zero to one, $x$ decreases from 1 to $u^2$. The three
+factors simplify by
+\[
+ 1-x=\frac{t(1-u^2)}{a_1},\quad x-u^2=\frac{u(1-t)(1-u^2)}{a_1},
+ \quad |x'|=\frac{u(1-u^2)}{a_1^2}.
+\]
+Consequently $p(u)=2c\int_0^1\rho(t)a_0^{-2/3}a_1^{-1/3}\dd t$.
+For any $a_0,a_1>0$, change variables to $v=wa_0/(wa_0+(1-w)a_1)$
+in $\int_0^1\rho(v)\dd v=1$. Its derivative is
+$a_0a_1/(wa_0+(1-w)a_1)^2$, which proves
+\begin{equation}\label{eq:res}
+ \int_0^1\frac{\rho(w)\dd w}{wa_0+(1-w)a_1}
+      =a_0^{-2/3}a_1^{-1/3}.
+\end{equation}
+The denominator is $1-(1-u)(tw+(1-t)(1-w))$. We have obtained
+$p(u)=2c\,\E[1/R]$. By \eqref{eq:law},
+$MT(Mu)/(2\pi^2)=p(u)$ almost everywhere, and $4\pi^2 c/M=A$.
+
+\subsection{Removing the exceptional energies}\label{sec:point}
+
+We give details because a distributional identity alone leaves the
+period at a specified level undetermined. Let $g$ be a continuous
+nonnegative weight on $[0,\pi]$. Suppose
+$I_g(h)=2\int_0^\pi g(a)q_h(a)\dd a$ equals a continuous function $f$
+almost everywhere on $(0,M)$. For $t>0$ and $h+t<M$,
+\begin{equation}\label{eq:avg}
+ 0\leq \frac1t\int_h^{h+t}q_s(a)\dd s\leq 2q_h(a).
+\end{equation}
+Indeed the integral is zero for $F(a)\leq h$. Otherwise write
+$d=F(a)-h$, $e=\max(d-t,0)$. The factor $2/\sqrt{J(a)+s}$ decreases.
+The other factor integrates to $2(\sqrt d-\sqrt e)$, and
+$(\sqrt d-\sqrt e)\sqrt d\leq d-e\leq t$.
+The average tends pointwise to $q_h(a)$, including when $F(a)=h$.
+Fubini gives the mass of the averaged slice as the right average of $f$.
+Fatou therefore gives $I_g(h)\leq f(h)<\infty$, and dominated
+convergence using \eqref{eq:avg} gives equality. This argument even
+supplies finiteness independently of the simple-root argument.
+
+Apply this with $g=1$. The kernel is continuous for $u>0$ because
+$R\geq\min(1,u)$, so \eqref{eq:T} holds at every regular height.
+In particular $T(M-)=A$. For $h\downarrow0$ the interval
+$[\eps,\pi/2]$ lies between the roots once $0<h<F(\eps)$ and
+$0<\eps<\pi/2$. There $q_h(a)\geq1/\sin a\geq 1/a$. Letting
+$\eps\downarrow0$ gives $T(0+)=+\infty$.
+
+Set $K(h)=\int_h^M T(s)\dd s/s$. This function is continuous in the
+open interval and integrable down to zero. Indeed Tonelli on
+$0<h<s<M$ gives, for $k\geq0$,
+\[
+ (k+1)\int_0^M h^k K(h)\dd h=\int_0^M h^k T(h)\dd h.
+\]
+Equation~\eqref{eq:weighted} now identifies every even moment of
+$\Delta$ with that of $(T-K)/2$. Even polynomials are dense on $[0,M]$
+by the change of variable $h\mapsto h^2$. Hence these integrable
+densities agree almost everywhere. To apply the preceding nonnegative
+argument use $g(a)=1-\cos 2a$ and $f=(3T-K)/2$. Subtracting $T$ proves
+\eqref{eq:D} pointwise. In particular $\Delta(M-)=A/2$.
+
+\section{Why the sum has a positive kernel}
+
+The turn itself can be negative. To compare its derivatives with those of
+the period we keep the two beta variables separate. Write
+$P(u)=T(Mu)$, $D(u)=\Delta(Mu)$ and $S=P+D$. Then
+\begin{equation}\label{eq:der}
+ 2D'=P'+P/u,\qquad 2S'=3P'+P/u .
+\end{equation}
+Expectations below may be differentiated locally to any order on $u>0$
+since $0<B<1$ and $R\geq\min(1,u)$.
+
+\subsection{A beta integration by parts}
+
+Fix $W=w$. The function $t(1-t)\rho(t)/R$ with $Z=t$ vanishes at both
+endpoints. Its derivative divided by $\rho(t)$ is
+\[
+ \frac{2/3-t}{R}
+   +(1-u)\frac{t(1-t)(2w-1)}{R^2}.
+\]
+This is bounded for fixed $u>0$, uniformly in the two integration variables.
+Integrate and add the result with $Z,W$ exchanged. The identity
+\[
+ Z(1-Z)(2W-1)+W(1-W)(2Z-1)=(Z+W-1)(1-B)
+\]
+reduces the sum to $\E[(R-3u(Z+W-1))/R^2]=0$.
+Since $Z+W-1=B-2L$, substitution in \eqref{eq:der} gives
+\begin{equation}\label{eq:both}
+ -S'(u)=3A\,\E[L/R^2],\qquad
+ 2D'(u)=A\,\E[(1-B)/(uR^2)] .
+\end{equation}
+The second equality also follows immediately from \eqref{eq:T}.
+Both right sides are strictly completely monotone, by the ordinary
+product rule. This proves the first comparison in \eqref{eq:strict}
+after division by $M^k$.
+
+\subsection{Two endpoint integrals}
+
+We need both constants in
+\begin{equation}\label{eq:constants}
+ \E[L/B]=1/4,\qquad \E[L/(1-B)]=1/2 .
+\end{equation}
+Here is a real-variable evaluation. By \eqref{eq:res}, with
+$r=(a_0/a_1)^{1/3}$,
+\[
+ \E\frac{1-W}{Wa_0+(1-W)a_1}
+   =\frac{1}{a_1(1+r+r^2)} .
+\]
+Indeed multiply \eqref{eq:res} by $a_0$ and subtract from one.
+For equal coefficients use $\E[1-W]=1/3$.
+
+Write $a=t$, $b=1-t$, $Q=a^3+b^3$, $N=a^2+ab+b^2$ and
+$Z=a^3/Q$ for $0<t<1$. In the two integrals take $(a_0,a_1)$ to be
+$(Z,1-Z)$ and $(1-Z,Z)$ respectively. The conditional means of
+$L/B$ and $L/(1-B)$ are $b^2/N$ and $b^3/(aN)$. The density times
+the Jacobian is $3ca/Q$. Averaging the three resulting integrands
+for total mass and the two expectations with their reflections
+$t\mapsto1-t$ gives, in order,
+\[
+ \frac{3c}{2Q},\qquad
+ \frac{3c}{4}\left(\frac1Q-\frac1N\right),\qquad
+ \frac{3c}{2N}.
+\]
+All three functions are integrable. The change $s=t/(1+t)$ gives
+\[
+ \int_0^1\frac{\mathrm{d}t}{N(t)}=\int_0^{1/2}\frac{\mathrm{d}s}{Q(s)}
+ =\frac12\int_0^1\frac{\mathrm{d}s}{Q(s)} .
+\]
+Normalization proves \eqref{eq:constants}. Nonnegativity justifies
+the conditional integrations even at the potentially singular corner.
+
+Integrating \eqref{eq:both} from 1 and using $S(1-)=3A/2=2\pi$
+now gives
+\[
+ S(u)=2\pi+3A\,\E[(1-u)L/R]
+      =\pi+3A\,\E[L/(BR)] .
+\]
+Indeed $1/R-1=(1-u)B/R$. This proves \eqref{eq:S}.
+As $u\downarrow0$, monotone convergence and
+$L/(B(1-B))=L/B+L/(1-B)$ give $S(0+)=4\pi$.
+Since $P(0+)=+\infty$, the lower limit of $D$ is $-\infty$.
+There is exactly one level of zero turn. On the positive ray the two
+kernels extend $P,S$ and tend respectively to $0,\pi$ at infinity
+by dominated convergence. For $u\geq1$ the integrands $1/R$ and
+$L/(BR)$ are bounded by 1. This completes Theorem~\ref{th:main}.
+
+\section{Strictness, sharpness and extension}
+
+\subsection{Reciprocal signs}
+
+For fixed $h>0$ use \eqref{eq:T} on its extended domain and put
+\[
+ a_n=\frac{(-1)^n T^{(n)}(h)}{n!}
+   =A\,\E\left[\frac{1}{R}\left(\frac{B}{MR}\right)^n\right].
+\]
+These numbers are positive and strictly log-convex. Indeed
+$\E B=5/9$ and $\E B^2=31/81$ by the first two beta moments, so
+$\operatorname{Var} B=2/27$. The increasing map $b\mapsto b/(1-b+ub)$
+is injective. Cauchy--Schwarz is therefore strict under every positive
+tilt $B^n/R^{n+1}$. Already $a_1^2<a_0 a_2$ means
+$2(T')^2<TT''$.
+
+For completeness we use the finite coefficient argument underlying
+Kaluza's criterion \citep{kal}. Let $b_n=(-1)^n(1/T)^{(n)}(h)/n!$.
+Leibniz's rule gives $a_0 b_0=1$ and
+$\sum_{j=0}^n a_{n-j}b_j=0$ for $n\geq1$. Thus $b_1<0$.
+Assuming $b_1,\ldots,b_{n-1}<0$, subtract the identity at $n-1$
+multiplied by $a_n/a_{n-1}$ from that at $n\geq2$. We get
+\[
+ a_0 b_n=-\sum_{j=1}^{n-1}
+   \big(a_{n-j}-(a_n/a_{n-1})a_{n-1-j}\big)b_j<0
+\]
+because the successive ratios increase strictly. This proves every
+frequency sign in \eqref{eq:strict}.
+
+\subsection{The comparison constant}
+
+Use the energy $h$ again. Put $f_k=(-1)^kT^{(k)}$,
+$g_k=(-1)^k(T+\Delta)^{(k)}$ and $v_k=3f_k-2g_k$.
+We know $0<g_k<f_k$ for $k\geq1$.
+Differentiating $h(2\Delta'-T')=T$ gives
+\[
+ h v_{k+1}= f_k+k v_k\qquad(k\geq0).
+\]
+For $k=0$ the last term is zero, and for $k\geq1$ it is positive.
+Hence $f_k\leq 3h f_{k+1}$ and $T(h)\leq (3h)^k f_k(h)$.
+On the other hand $g_0\leq4\pi$ and all $g_k$ decrease because
+$g'_k=-g_{k+1}<0$. Integration on $[h/2,h]$ gives
+$g_{k+1}(h)\leq 2g_k(h/2)/h$.
+Thus $h^k g_k(h)$ is bounded for each fixed $k$. Since $T(h)$
+diverges at zero, $g_k/f_k\to0$. Subtracting this ratio from 1 proves
+the sharpness assertion of Theorem~\ref{th:signs}.
+
+\subsection{Proof of Theorem~\ref{th:cone}}
+
+The positive-order signs follow from \eqref{eq:strict} for $\lambda\leq1$.
+For $\lambda>1$, sharpness contradicts each such sign near zero.
+At order zero write
+\[
+ f_\lambda=(1-\lambda)T+\lambda(T+\Delta).
+\]
+This is positive for $0\leq\lambda\leq1$. For $-2\leq\lambda<0$,
+the function decreases strictly to $A(1+\lambda/2)\geq0$ at $M$.
+Below $-2$ this limit is negative.
+
+The two kernels \eqref{eq:T} and \eqref{eq:S} have the form
+\eqref{eq:compact}, so every convex combination extends. Such an
+extension is unique. Indeed take $t=1-h/M\in(0,1)$. The uniformly
+convergent geometric expansion for fixed $t$ gives the moments of
+$\mu$ as the power series coefficients at zero. Equivalently, recover
+each moment by subtracting the preceding terms, dividing by $t^n$
+and letting $t\downarrow0$. Moments determine a finite measure on
+$[0,1]$. If $\lambda<0$, move the term $-\lambda(T+\Delta)$ to the
+side of a proposed positive extension. Both sides are now positive
+kernels on the ray and agree on $(0,M)$. Uniqueness forces the proposed
+extension to tend to $\lambda\pi<0$ at infinity. Finally every positive
+kernel has the nonnegative alternating signs by differentiation on
+compact subintervals. This excludes $\lambda>1$ and finishes the proof.
+
+\section{A real half-turn forces the circle}\label{sec:geo}
+
+We first derive the angle window. Equation~\eqref{eq:both} and the upper
+limit give $\Delta<2\pi/3$. By monotonicity of $T$,
+\[
+ 2\Delta(h)\geq T(h)(2-M/h).
+\]
+For $h>1+\sqrt2$ we have $M/h<5/4$, so the right side exceeds
+$3A/4=\pi$. Thus $\pi/2<\Delta<2\pi/3$. There is no nonnegative
+integer $j$ with $j\Delta=\pi$.
+
+As a check on the clock, the same kernel gives $A<T(h)<4.36201$
+on this interval. Put $t=1-u$. The first two moments of $B$ are
+$5/9$ and $31/81$, so its mean under weighting by $1-B$ is $7/18$.
+Jensen's inequality for $b\mapsto(1-tb)^{-1}$ gives
+\[
+ (1-t)T/A=1-t\,\E[(1-B)/R]\leq 1-\frac{4t}{9(1-7t/18)}.
+\]
+After division, the upper bound for $T/A$ is
+$3/[11(1-t)]+8/[11(1-7t/18)]$. Use $t<0.0707695$ from
+$\sqrt2>1.414213$, $\sqrt3<1.732051$, and $\pi<3.141593$.
+
+\subsection{From a convex boundary to a moving side}
+
+Let $\gamma$ traverse a convex boundary once counterclockwise at unit
+speed, with perimeter $p$ and $d=p/6$. Assume
+$|\gamma(t+d)-\gamma(t)|=2$ for all $t$. We recall why no smoothness
+assumption on curvature is needed. We use the elementary one-sided
+tangent description of a plane convex boundary. Its left and right
+tangent directions admit lifts $\tau_-\leq\tau_+$, with nondecreasing
+angle, one-sided continuity, and total turn $2\pi$. Each intervening
+direction supports the curve on its left. Locally these properties
+follow by writing the boundary as the graph of a convex function
+over a transverse line. The supporting directions run once around
+the circle in positive order on one traversal.
+
+Write $v=\gamma(t+d)-\gamma(t)$ and
+$b(\alpha)=v\cdot(\cos\alpha,\sin\alpha)$. On the interval of supporting
+directions at the initial point $b'\geq0$, by support applied to the
+terminal point. On the terminal interval $b'\leq0$ by the same argument
+with $-v$. The one-sided derivatives of $|v|^2$ give
+$b(\tau_\pm(t))=b(\tau_\pm(t+d))$. Thus $b$ is constant on both
+intervals. A nonzero vector cannot have constant projection on an
+interval of positive angular width. All jumps vanish, and we have a
+continuous nondecreasing tangent angle $\tau$.
+For the analogous corner obstruction for halving chords see
+\citet[Remark~2.5]{fusco}.
+
+No arc of length $d$ is straight. Otherwise $d=2$ and every such arc
+would realize the distance of its endpoints. This forces a constant
+tangent everywhere. In particular $\tau(t+d)>\tau(t)$. In complex
+notation put
+\[
+ \alpha(t)=\tfrac12(\tau(t+d)-\tau(t)),\qquad
+ \theta(t)=\tfrac12(\tau(t+d)+\tau(t)),\qquad e(t)=v/2 .
+\]
+We have $0<\alpha<\pi$ and $v'=2i e^{i\theta}\sin\alpha$.
+Differentiating $|v|^2$ shows $e=\pm e^{i\theta}$. The sign is positive.
+If $\alpha\leq\pi/2$ the tangent on the intervening arc projects
+nonnegatively onto $e^{i\theta}$. If $\alpha>\pi/2$ the complementary
+arc projects nonpositively and the curve closes. As $e$ is $C^1$,
+its continuous angle lift is $C^1$, with $\theta'=\sin\alpha$.
+
+\subsection{Opposite sides and the clock}
+
+Use subscripts $i=1,\ldots,6$ for evaluation at $t+(i-1)d$ and
+continue the lifts through the endpoint. The successive turns are
+$d_i=\theta_{i+1}-\theta_i=\alpha_i+\alpha_{i+1}$.
+All lie strictly between zero and $\pi$ since each two-step arc and
+its complement contain a full step of positive turn. Also
+$\sum_i\alpha_i=\pi$, so $d_1+d_3+d_5=\pi$.
+
+Set $a=d_1$, $b=d_2$, $c_0=d_3$. Closure of the six unit vectors gives
+\begin{align*}
+ 0&=\tfrac12\left(|e_1+e_2+e_3+e_4|^2-|e_5+e_6|^2\right)\\
+  &=1+\cos a+\cos b+\cos c_0+\cos(a+b)+\cos(b+c_0)\\
+  &\hspace{13mm}+\cos(a+b+c_0)+\cos(a+c_0)\\
+  &=8\cos(a/2)\cos(b/2)\cos(c_0/2)\cos((a+b+c_0)/2).
+\end{align*}
+The middle equality uses $d_5=\pi-a-c_0$. The last line is the real
+part of $(1+e^{ia})(1+e^{ib})(1+e^{ic_0})$. The first three cosines
+are positive, and $0<a+b+c_0<2\pi$ since $a+c_0<\pi$. Therefore
+\begin{equation}\label{eq:half}
+ \theta(t+p/2)=\theta(t)+\pi .
+\end{equation}
+Differentiation gives $\sin\alpha_4=\sin\alpha_1$.
+All six $\alpha_i$ are positive and sum to $\pi$, hence
+$\alpha_1+\alpha_4<\pi$. It follows that $\alpha_4=\alpha_1$ at every
+starting time.
+
+Write $x_i=\pi-(\theta_i-\theta_{i-1})$. Opposite angles agree, and
+$\alpha_1+\alpha_2+\alpha_3=\pi/2$. Thus $x_i=\pi/2+\alpha_{i+1}$
+with indices now cyclic modulo three. We get
+$(x_1,x_2,x_3)=(x,y,z)$ in $(\pi/2,\pi)^3$, with sum $2\pi$.
+In particular $\theta'_1=-\cos z$. Differentiating the differences of
+$\theta_i$ gives exactly \eqref{eq:flow}. No change of clock was made.
+
+\begin{proof}
+To finish Corollary~\ref{th:close}, suppose the shape varies.
+A nonconstant orbit must visit the upper root $a_+$ of Section~2.
+There $z=2\pi-2a_+>\pi/2$. Hence $a_+<3\pi/4$ and
+$h>F(3\pi/4)=1+\sqrt2$. The half-perimeter shift preserves the
+ordered shape by \eqref{eq:half}. Its length is $jT(h)$ for an integer
+$j\geq1$ by minimality of $T$. The same identity, now for the real
+angle, gives $j\Delta(h)=\pi$. The angle window already proved
+excludes this. Thus $x=y=z=2\pi/3$, $\alpha=\pi/6$ and
+$\theta'=1/2$. Integrating the unit tangent of angle $\theta-\pi/6$
+gives a circle of radius 2.
+\end{proof}
+Two checks explain why these hypotheses matter. The number $3\pi/5$
+lies in the window and five times it equals $\pi$ modulo $2\pi$.
+The window alone cannot exclude a congruence. Also
+$\gamma(t)=(\sin t,-\cos t)$ with declared period $6\pi$ has
+sixth-step chords of length 2. This runs three times around the
+unit circle and violates the one-turn hypothesis.
+
+In the floating body interpretation we use the constant-chord criterion
+cited as Theorem~2 by \citet{akz}, within its stated strictly convex
+$C^1$ hypotheses. Uniform scaling fixes length 2. The geometric result
+above starts directly from the constant chord and covers convex
+boundaries with the stated one-sided tangent data. The physical
+equivalence is external. The disk theorem is due to AKZ, and we make
+no claim about arbitrary perimetral density or the general Ulam problem.
+
+\section{What follows from earlier formulas}\label{sec:prior}
+
+\paragraph{The closest scalar density.}
+The equilateral billiard ground state of
+\citet[Section~IV.B, Equations~(27) and (29)]{samajdar} has amplitude
+$4\sin v\sin w\sin(v+w)$ on $v,w>0$, $v+w<\pi$. The linear
+coordinates $x=2v$, $y=2w$ identify the normalized uniform measures
+and make the amplitude exactly $H$. Thus their density is $T/(2\pi^2)$.
+The same scalar law follows from the circular simplex moments of
+\citet[Theorem~2.3(d)]{grote} with $n=r=2$ and the beta product formula
+of \citet[Section~5.1]{dunkl}. For the product density we use the
+exponent $u_1-1$ as in the proof on page~11 of that preprint, with
+$(u_1,u_2)=(1/3,2/3)$. In particular, writing $u=h/M$ gives
+\[
+  T(h)/A=u^{-1/3}\Fhyp(1/3,1/3;1;1-u^2).
+\]
+The positive series here makes strict decrease immediate once the
+period-density identification is made. We do not claim a new scalar
+density.
+
+\paragraph{Two routes to the signed law.}
+For complex coordinates $z_i$ of the sampled points,
+$\prod_{i<j}|z_i-z_j|=2Y$ by the area formula for a triangle of
+circumradius one. The Dyson product
+$\prod_{i\ne j}(1-z_i/z_j)^n$ is therefore $(2Y)^{2n}$.
+Its coefficient at $z_1/z_3$, divided by its constant coefficient,
+is $-n/(2n+1)$ by \citet[Theorem~1.1]{sills}. Taking the negative
+cosine gives \eqref{eq:weighted} directly. The quadratic identities
+in Section~\ref{sec:mom} are also the three-phase deltoid identities
+in real coordinates \citep{zribi,bakry}. For instance if
+$X_0=C/3$, $Y_0=H/3$, the normalized operator
+$\mathcal{L}=(\partial_a^2+3\partial_b^2)/4$ gives
+$\mathcal{L}X_0=-X_0$ and
+$\nabla X_0\cdot D Y_0/4=-(1/2+X_0)Y_0$.
+Integration by parts against $Y_0^{2n}$ gives the same coefficient
+for $-X_0$, the average of the three angular velocities.
+
+\paragraph{The classical Appell reduction.}
+To locate the special-function input precisely, introduce
+$J(r,s)=\E[(1-rL-sZW)^{-1}]$ for $0\leq r,s<1$.
+The geometric series and beta moments identify it as
+$F_3(1/3,2/3;1/3,2/3;1;r,s)$.
+The Appell reduction \citep[Equations~16.13.3 and 16.16.5]{dlmf} gives
+\[
+ J(r,s)=(1-s)^{-1/3}\Fhyp(1/3,1/3;1;r+s-rs).
+\]
+At $r=s=1-u$ this recovers the period formula.
+Here $J_s-J_r=J/(3u)$, which gives the first identity of
+\eqref{eq:both} by \eqref{eq:der}. Thus the beta integration by parts
+has a short classical counterpart.
+
+\paragraph{Related dynamics.}
+\citet[Section~3]{bmo} use a labelled period and rotation for
+pentagonal carousels. Their pentagon conjecture is a different problem.
+Three identical phase oscillators with even cosine coupling have
+the same sine-sum integral \citep[Section~4.1]{ashwin}. The analogous
+triangular-lattice dispersion is a constant multiple of $H$ after a
+linear wave-vector change \citep[Equation~(18)]{zakharov}. These
+comparisons require care with time and the rotating frame. Adding a
+constant angular speed leaves the relative motion unchanged and
+adds that constant times $T$ to the turn. The fixed geometric
+observable in \eqref{eq:turn} avoids this ambiguity.
+
+Other approaches to rigidity include the octagon and pentagon
+works \citep{octagon,pentagon} and the Fourier argument for reciprocal
+steps in \citet{zc}. The December~19 draft states rigidity for
+$7\leq N\leq5000$ and for a set of denominators of natural density one. Our contribution concerns the identification in the hexagon
+clock, the coupled period and phase results with sharp constants, and
+the real half-turn proof for the one-sixth step. The positive kernels
+give a common derivation and allow direct verification without assuming
+special-function transformations.
+
+\section{Checks and scope}
+
+At $h=5/2$ direct numerical integration of \eqref{eq:flow} with the
+additional coordinate $\dot\theta=-\cos(x+y)$ gives
+$T\simeq4.278989888570$ and $\Delta\simeq2.058035887669$.
+We use successive crossings of $x+y=4\pi/3$ in the same direction.
+Independent beta quadrature and \eqref{eq:D} give the same displayed
+values. At $h=1/2$ the turn is about $-0.7304$, illustrating why the
+geometric restriction matters.
+
+The accompanying code also bounds the period at $5/2$ by rational
+arithmetic in two ways. In \eqref{eq:slice} set $w=-\cot a$.
+The polynomial under the transformed radical is
+\[
+ 1+hw(1+w^2)-h^2(1+w^2)^2/4
+   =(h^2/4)(w-\alpha)(\beta-w)Q(w).
+\]
+There are just two real roots. Isolate them in $(1/4,1/2)$ and
+$(3/4,1)$ by bisection. Comparing coefficients gives
+$Q(w)=w^2+qw+r$, $q=\alpha+\beta-4/h$,
+$r=2-\alpha\beta+q(\alpha+\beta)$. With
+$w=(\alpha+\beta+(\beta-\alpha)\cos t)/2$, $T/\pi$ is $4/h$ times
+the mean of $Q^{-1/2}$ on $0<t<\pi$.
+If the roots are replaced within $\eta=2^{-128}$, the errors in
+$w,q,r,Q$ are at most $\eta,2\eta,8\eta,16\eta$, respectively, by
+the displayed formulas and $|q|,|w|\leq1$. The approximate quadratic
+lies between $75/64$ and $125/64$ by its endpoint values and positive
+slope. Both quadratics exceed one, so the error in the inverse square
+root is at most $8\eta$. For the approximate value expand at
+$X=1-16Q/25$. Then $|X|\leq1/4$ and the remainder of
+$(1-X)^{-1/2}$ after degree $n$ is bounded by $4^{-n}/3$.
+Even powers of cosine have means $\binom{2j}{j}/4^j$ and odd
+powers have zero mean.
+
+The second route uses $\sum_{j=0}^n (1-u)^j\E B^j$ with tail at most
+$(1-u)^{n+1}/u$. For $m_j=\E(2Z-1)^j$ the beta integration by parts
+gives $(j+1)m_{j+1}=m_j/3+jm_{j-1}$, starting at $1,1/3$.
+Use $2B-1=(2Z-1)(2W-1)$ and Machin's formula for $\pi$.
+The two routes with degrees 53 and 24 give the same enclosure
+\[
+ N<10^{30}T(5/2)<N+1,\qquad
+ N=4278989888569780536031607940168 .
+\]
+The analytic proofs are independent of these checks at selected values.
+
+\paragraph{Verification.}
+The Lean entry point \texttt{formal/Verify.lean} checks the original
+flow, least periods, the two triple-integral test identities, moment
+recurrences, the change of density, pointwise recovery, strict signs,
+sharpness, the coefficient intervals and the constant-chord conclusion.
+It uses the compact definition \eqref{eq:compact} and continuous tests
+on $\RR$. Tests on $[0,M]$ extend by their endpoint values.
+The geometric inputs
+are stated as arclength and supporting-tangent data, including total turn
+and the constant chord. The passage from abstract convex bodies to
+these data, the physical criterion, the interpretation as conditional
+expectation, the comparisons with the literature and the numerical
+checks are outside the formal proof. The formal results do not certify
+the exposition or priority.
+
+\paragraph{Disclosure.}
+This independent preprint has not been peer reviewed. OpenAI Codex
+generated the manuscript, proofs, Lean sources and computational
+checks as part of an AI-assisted research project. Automated cross-checks
+do not constitute independent human review.
+Original text and figure are available under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{99}
+
+\bibitem[Ashwin et~al.(2016)]{ashwin}
+P. Ashwin, C. Bick, and O. Burylko.
+\href{https://doi.org/10.3389/fams.2016.00007}{Identical phase oscillator
+networks: bifurcations, symmetry and reversibility for generalized coupling}.
+\emph{Frontiers in Applied Mathematics and Statistics}, 2, article 7, 2016.
+
+\bibitem[Asipchuk and Kosmakov(2026)]{pentagon}
+O. Asipchuk and M. Kosmakov.
+\href{https://arxiv.org/abs/2611.18381}{Fourier harmonics and pentagonal
+rigidity in the planar Ulam floating body problem}. arXiv:2611.18381, 2026.
+
+\bibitem[Asipchuk et~al.(2026a)]{akz}
+O. Asipchuk, M. Kosmakov, and P. Zatitskii.
+\href{https://arxiv.org/pdf/2604.10330v1}{Rigidity in the planar Ulam
+floating body problem with perimetral density $\sigma=1/6$}.
+arXiv:2604.10330v1, April 2026a.
+\href{https://doi.org/10.1093/imrn/rnag203}{Journal record, \emph{International
+Mathematics Research Notices}, 2026(18), rnag203}.
+
+\bibitem[Asipchuk et~al.(2026b)]{octagon}
+O. Asipchuk, M. Kosmakov, and P. Zatitskii.
+\href{https://arxiv.org/abs/2607.08338}{Rigidity in the planar Ulam floating
+body problem with perimetral densities $\sigma=1/8,3/8$ under central
+symmetry}. Preprint arXiv:2607.08338, July 2026b.
+
+\bibitem[Bakry and Zribi(2017)]{bakry}
+D. Bakry and O. Zribi.
+\href{https://ems.press/content/serial-article-files/38632}{Hypergroup
+properties for the deltoid model}. \emph{Revista Matem\'atica
+Iberoamericana}, 33, 195--218, 2017.
+
+\bibitem[Baricz et~al.(2011)]{kal}
+\'A. Baricz, J. Vesti, and M. Vuorinen.
+\href{https://arxiv.org/abs/1010.5337}{On Kaluza's sign criterion for
+reciprocal power series}. \emph{Annales Universitatis Mariae Curie-Sk{\l}odowska,
+Sectio A}, 65(2), 1--16, 2011.
+
+\bibitem[Bracho et~al.(2001)]{bmo}
+J. Bracho, L. Montejano, and D. Oliveros.
+\href{https://www.matem.unam.mx/~luis/pdfs/volantin2.pdf}{A classification
+theorem for Zindler carrousels}. \emph{Journal of Dynamical and Control
+Systems}, 7, 367--384, 2001.
+
+\bibitem[Dunkl(2013)]{dunkl}
+C. F. Dunkl.
+\href{https://arxiv.org/abs/1304.6671}{Products of beta distributed
+random variables}. arXiv:1304.6671, 2013.
+
+\bibitem[Fusco and Pratelli(2011)]{fusco}
+N. Fusco and A. Pratelli.
+\href{https://ems.press/content/serial-article-files/31800}{On a conjecture
+by Auerbach}. \emph{Journal of the European Mathematical Society}, 13,
+1633--1676, 2011.
+
+\bibitem[Grote et~al.(2019)]{grote}
+J. Grote, Z. Kabluchko, and C. Th\"ale.
+\href{https://alea.math.cnrs.fr/articles/v16/16-06.pdf}{Limit theorems for
+random simplices in high dimensions}. \emph{ALEA, Latin American Journal
+of Probability and Mathematical Statistics}, 16, 141--177, 2019.
+
+\bibitem[NIST(DLMF)]{dlmf}
+NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/16.13.E3}{Appell functions, 16.13.3} and
+\href{https://dlmf.nist.gov/16.16.E5}{reduction formulas, 16.16.5}.
+Accessed December 2026.
+
+\bibitem[Samajdar and Jain(2018)]{samajdar}
+R. Samajdar and S. R. Jain.
+\href{https://arxiv.org/pdf/1801.00403v1}{Exact eigenfunction amplitude
+distributions of integrable quantum billiards}.
+\href{https://doi.org/10.1063/1.5006320}{\emph{Journal of Mathematical Physics},
+59, 012103, 2018}.
+
+\bibitem[Sills(2006)]{sills}
+A. V. Sills.
+\href{https://arxiv.org/pdf/1812.05557}{Disturbing the Dyson conjecture,
+in a generally GOOD way}.
+\href{https://doi.org/10.1016/j.jcta.2005.12.005}{\emph{Journal of
+Combinatorial Theory, Series A}, 113, 1368--1380, 2006}.
+
+\bibitem[Zakharov et~al.(2024)]{zakharov}
+V. A. Zakharov, A. M. Bozkurt, A. R. Akhmerov, and D. O. Oriekhov.
+\href{https://arxiv.org/pdf/2303.07447v3}{Landau quantization near
+generalized Van Hove singularities: magnetic breakdown and orbit networks}.
+\emph{Physical Review B}, 109, L081103, 2024.
+
+\bibitem[Zhang and Cui(2026)]{zc}
+X. Zhang and Z. Cui.
+\href{https://github.com/DelicateNorman/reciprocal-waterlines/blob/0902fbd79ef85475a8bc1ea160eb9201e17f96bf/proof.md}{Waterlines
+cutting off one part in $N$ of the perimeter}. Public manuscript,
+December 2026.
+
+\bibitem[Zribi(2017)]{zribi}
+O. Zribi.
+\href{https://arxiv.org/pdf/1403.7712}{Orthogonal polynomials associated
+with the deltoid curve}. \href{https://doi.org/10.4064/cm6564-12-2015}{\emph{Colloquium
+Mathematicum}, 147(1), 1--34, 2017}.
+
+\end{thebibliography}
+
+\end{document}

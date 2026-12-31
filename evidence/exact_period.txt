@@ -1,0 +1,6 @@
+direct   4278989888569780536031607940168 / 10^30 < T(5/2) < 4278989888569780536031607940169 / 10^30
+compact   4278989888569780536031607940168 / 10^30 < T(5/2) < 4278989888569780536031607940169 / 10^30
+negative control excluded   half-period
+negative control excluded   Hamiltonian scaled by 1/M
+negative control excluded   u squared in resolvent
+negative control excluded   one beta flipped

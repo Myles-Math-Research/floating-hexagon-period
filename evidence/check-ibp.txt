@@ -1,0 +1,7 @@
+order 0: -P'/A 5/9, D'/A 2/9, -(P+D)'/A 1/3
+order 1: -P'/A 62/81, D'/A 32/81, -(P+D)'/A 10/27
+order 2: -P'/A 1919/2187, D'/A 1160/2187, -(P+D)'/A 253/729
+order 3: -P'/A 56284/59049, D'/A 37720/59049, -(P+D)'/A 6188/19683
+verified cleared identity and 91 rational Taylor coefficients
+passes with wrong turn sign: 0/91
+passes with both beta parameters reversed: 0/91
